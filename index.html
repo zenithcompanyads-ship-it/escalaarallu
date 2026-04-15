@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arallu — A casa revela quem você se tornou</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bege: #F5F0E8;
+    --bege-escuro: #E8E0D0;
+    --creme: #FAF7F2;
+    --dourado: #C9A96E;
+    --dourado-claro: #E8D5B0;
+    --dourado-escuro: #A07840;
+    --cinza: #6B6560;
+    --cinza-claro: #9A9590;
+    --preto: #1A1714;
+    --preto-soft: #2D2A27;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--creme);
+    color: var(--preto);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--preto);
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--dourado); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--cinza);
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav ul a:hover { color: var(--dourado); }
+
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--preto) !important;
+    padding: 10px 28px;
+    border: 1px solid var(--dourado);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--dourado);
+    color: var(--creme) !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    background: var(--creme);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bege) 0%, var(--bege-escuro) 100%);
+    z-index: 0;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 60px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--dourado);
+  }
+
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--preto);
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--dourado-escuro);
+    font-weight: 400;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--cinza);
+    max-width: 420px;
+    margin-bottom: 52px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--preto);
+    color: var(--creme);
+    padding: 16px 40px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid var(--preto);
+  }
+
+  .btn-primary:hover {
+    background: var(--dourado);
+    border-color: var(--dourado);
+  }
+
+  .btn-ghost {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--dourado); }
+  .btn-ghost::after { content: '→'; font-size: 14px; }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+  }
+
+  .hero-card {
+    background: var(--preto-soft);
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(26,23,20,0.85) 100%);
+    z-index: 1;
+  }
+
+  .room-visual {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 60% 40%, rgba(201,169,110,0.15) 0%, transparent 60%),
+      linear-gradient(135deg, #2D2724 0%, #1A1714 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Ilustração minimalista do sofá */
+  .sofa-illustration {
+    width: 320px;
+    height: 160px;
+    position: relative;
+    opacity: 0.6;
+  }
+
+  .hero-card-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-card-text p {
+    font-size: 15px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--dourado-claro);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .hero-card-text span {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--preto);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    gap: 60px;
+    animation: ticker 18s linear infinite;
+  }
+
+  .ticker-inner span {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dourado);
+  }
+
+  .ticker-inner .dot {
+    color: rgba(201,169,110,0.4);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION INTRO */
+  .section-intro {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--dourado);
+  }
+
+  .intro-title {
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--preto);
+    margin-bottom: 32px;
+  }
+
+  .intro-title strong {
+    font-weight: 600;
+    display: block;
+  }
+
+  .intro-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--cinza);
+  }
+
+  .intro-right {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .stat-card {
+    border-left: 2px solid var(--dourado);
+    padding: 24px 32px;
+    background: var(--bege);
+    transition: background 0.3s;
+  }
+
+  .stat-card:hover { background: var(--bege-escuro); }
+
+  .stat-num {
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--preto);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-num span { color: var(--dourado); font-size: 28px; }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cinza);
+    letter-spacing: 0.05em;
+  }
+
+  /* PILARES */
+  .pilares {
+    background: var(--preto);
+    padding: 120px 60px;
+  }
+
+  .pilares-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+
+  .pilares-header h2 {
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--creme);
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .pilares-header h2 em {
+    font-style: italic;
+    color: var(--dourado);
+  }
+
+  .pilares-header p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    line-height: 1.8;
+  }
+
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .pilar {
+    background: var(--preto-soft);
+    padding: 48px 40px;
+    border-top: 1px solid rgba(201,169,110,0.2);
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .pilar:hover { background: #353230; }
+
+  .pilar-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--dourado);
+    margin-bottom: 28px;
+  }
+
+  .pilar h3 {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--creme);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .pilar p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    line-height: 1.8;
+  }
+
+  .pilar-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 18px;
+  }
+
+  /* QUOTE HERO */
+  .quote-section {
+    padding: 100px 60px;
+    background: var(--bege);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 320px;
+    font-weight: 700;
+    color: rgba(201,169,110,0.08);
+    font-style: italic;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-size: 36px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--preto);
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-autor {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ANTES E DEPOIS */
+  .antes-depois {
+    padding: 120px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ad-header {
+    margin-bottom: 64px;
+  }
+
+  .ad-header h2 {
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--preto);
+    line-height: 1.2;
+    max-width: 500px;
+  }
+
+  .ad-header h2 strong { font-weight: 600; }
+
+  .ad-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+
+  .ad-col {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ad-col.antes {
+    background: var(--bege-escuro);
+    opacity: 0.7;
+  }
+
+  .ad-col.depois {
+    background: var(--preto);
+  }
+
+  .ad-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .antes .ad-title { color: var(--cinza); }
+  .depois .ad-title { color: var(--dourado); }
+
+  .ad-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .antes .ad-item { color: var(--cinza); }
+  .depois .ad-item { color: rgba(250,247,242,0.8); }
+
+  .ad-item::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .antes .ad-item::before { background: var(--cinza-claro); }
+  .depois .ad-item::before { background: var(--dourado); }
+
+  .ad-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--dourado);
+    background: var(--creme);
+    height: 100%;
+    border-top: 1px solid var(--bege-escuro);
+    border-bottom: 1px solid var(--bege-escuro);
+  }
+
+  /* TECNOLOGIA */
+  .tech {
+    background: linear-gradient(180deg, var(--creme) 0%, var(--bege) 100%);
+    padding: 120px 60px;
+  }
+
+  .tech-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .tech-title {
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--preto);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .tech-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .tech-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+
+  .tech-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .tech-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--preto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .tech-info h4 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--preto);
+    margin-bottom: 6px;
+  }
+
+  .tech-info p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.7;
+  }
+
+  .tech-visual {
+    background: var(--preto-soft);
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tech-visual::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.12) 0%, transparent 60%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .tech-visual-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .tech-visual-content p {
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--dourado-claro);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .tech-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+    padding: 8px 20px;
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+
+  /* CONTEÚDO ESTRATÉGICO */
+  .content-strategy {
+    padding: 120px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .cs-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .cs-header h2 {
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--preto);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .cs-header h2 em { font-style: italic; color: var(--dourado-escuro); }
+
+  .cs-header p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--cinza);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .cs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .cs-card {
+    background: var(--bege);
+    padding: 40px;
+    border-top: 2px solid var(--dourado);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .cs-card:hover {
+    background: var(--bege-escuro);
+    transform: translateY(-4px);
+  }
+
+  .cs-card-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 20px;
+  }
+
+  .cs-card h3 {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--preto);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .cs-card p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .cs-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cs-ex {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--preto);
+    padding: 8px 16px;
+    background: rgba(201,169,110,0.1);
+    border-left: 2px solid var(--dourado);
+    font-style: italic;
+  }
+
+  /* PERFIS */
+  .perfis {
+    background: var(--preto);
+    padding: 120px 60px;
+  }
+
+  .perfis-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .perfis-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .perfis-header h2 {
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--creme);
+    margin-bottom: 16px;
+  }
+
+  .perfis-header h2 em { font-style: italic; color: var(--dourado); }
+
+  .perfis-header p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    line-height: 1.7;
+  }
+
+  .perfis-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .perfil-card {
+    background: var(--preto-soft);
+    padding: 40px 32px;
+    border-top: 1px solid rgba(201,169,110,0.15);
+    transition: all 0.3s;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .perfil-card:hover {
+    background: #353230;
+    border-top-color: var(--dourado);
+  }
+
+  .perfil-emoji {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .perfil-card h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--creme);
+    margin-bottom: 12px;
+  }
+
+  .perfil-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .perfil-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    padding: 6px 16px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: inline-block;
+  }
+
+  /* CTA FINAL */
+  .cta-final {
+    padding: 140px 60px;
+    background: linear-gradient(135deg, var(--bege) 0%, var(--bege-escuro) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: 'ARALLU';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 200px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(201,169,110,0.06);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-inner h2 {
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--preto);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .cta-inner h2 em {
+    font-style: italic;
+    color: var(--dourado-escuro);
+  }
+
+  .cta-inner p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.8;
+    margin-bottom: 52px;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-gold {
+    background: var(--dourado);
+    color: var(--preto);
+    padding: 18px 52px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid var(--dourado);
+  }
+
+  .btn-gold:hover {
+    background: var(--dourado-escuro);
+    border-color: var(--dourado-escuro);
+  }
+
+  .btn-outline-dark {
+    color: var(--preto);
+    padding: 18px 48px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--preto);
+    transition: all 0.3s;
+  }
+
+  .btn-outline-dark:hover {
+    background: var(--preto);
+    color: var(--creme);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--preto);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+
+  .footer-logo {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--creme);
+  }
+
+  .footer-logo span { color: var(--dourado); }
+
+  .footer-tagline {
+    font-size: 12px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cinza-claro);
+    margin-top: 6px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cinza-claro);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--dourado); }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(106,101,96,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero::before { width: 100%; }
+    .hero-text { padding: 60px 24px 40px; }
+    .hero h1 { font-size: 36px; }
+    .hero-visual { padding: 40px 24px 60px; }
+    .section-intro { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    .pilares { padding: 80px 24px; }
+    .pilares-grid { grid-template-columns: 1fr; }
+    .ad-grid { grid-template-columns: 1fr; }
+    .ad-arrow { display: none; }
+    .tech { padding: 80px 24px; }
+    .tech-inner { grid-template-columns: 1fr; }
+    .tech-visual { display: none; }
+    .content-strategy { padding: 80px 24px; }
+    .cs-grid { grid-template-columns: 1fr; }
+    .perfis { padding: 80px 24px; }
+    .perfis-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-final { padding: 80px 24px; }
+    .cta-inner h2 { font-size: 36px; }
+    footer { padding: 40px 24px; flex-direction: column; gap: 32px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .antes-depois { padding: 80px 24px; }
+    .quote-section { padding: 80px 24px; }
+    .quote-text { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Aral<span>lu</span></div>
+  <ul>
+    <li><a href="#conceito">Conceito</a></li>
+    <li><a href="#tecnologia">Tecnologia</a></li>
+    <li><a href="#estrategia">Estratégia</a></li>
+    <li><a href="#contato" class="nav-cta">Agendar visita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">A casa revela quem você se tornou</div>
+    <h1>Não é sobre um sofá.<br>É sobre como<br><em>você vive.</em></h1>
+    <p class="hero-sub">Para quem já chegou lá — e quer que cada detalhe da casa reflita isso. Conforto, tecnologia e identidade em um único lugar.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-primary">Agendar visita</a>
+      <a href="#conceito" class="btn-ghost">Conhecer a marca</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="room-visual">
+        <svg viewBox="0 0 320 160" class="sofa-illustration" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="90" width="280" height="50" rx="8" fill="rgba(201,169,110,0.25)"/>
+          <rect x="20" y="72" width="280" height="24" rx="6" fill="rgba(201,169,110,0.18)"/>
+          <rect x="12" y="72" width="24" height="68" rx="6" fill="rgba(201,169,110,0.22)"/>
+          <rect x="284" y="72" width="24" height="68" rx="6" fill="rgba(201,169,110,0.22)"/>
+          <rect x="36" y="132" width="20" height="18" rx="3" fill="rgba(201,169,110,0.15)"/>
+          <rect x="264" y="132" width="20" height="18" rx="3" fill="rgba(201,169,110,0.15)"/>
+          <rect x="80" y="132" width="16" height="18" rx="3" fill="rgba(201,169,110,0.15)"/>
+          <rect x="224" y="132" width="16" height="18" rx="3" fill="rgba(201,169,110,0.15)"/>
+          <line x1="100" y1="90" x2="100" y2="140" stroke="rgba(201,169,110,0.12)" stroke-width="1"/>
+          <line x1="160" y1="90" x2="160" y2="140" stroke="rgba(201,169,110,0.12)" stroke-width="1"/>
+          <line x1="220" y1="90" x2="220" y2="140" stroke="rgba(201,169,110,0.12)" stroke-width="1"/>
+          <circle cx="150" cy="108" r="6" fill="rgba(201,169,110,0.4)"/>
+          <circle cx="160" cy="108" r="3" fill="rgba(201,169,110,0.6)"/>
+          <path d="M 140 108 Q 150 100 160 108 Q 170 116 180 108" stroke="rgba(201,169,110,0.3)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="hero-card-text">
+        <p>"Algumas casas não fazem barulho.<br>Mas dizem tudo."</p>
+        <span>Arallu — Sofás de identidade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Massagem integrada</span><span class="dot">·</span>
+    <span>Automação residencial</span><span class="dot">·</span>
+    <span>Design exclusivo</span><span class="dot">·</span>
+    <span>Feito para quem chegou lá</span><span class="dot">·</span>
+    <span>Porto Alegre &amp; Serra Gaúcha</span><span class="dot">·</span>
+    <span>Conforto inteligente</span><span class="dot">·</span>
+    <span>Massagem integrada</span><span class="dot">·</span>
+    <span>Automação residencial</span><span class="dot">·</span>
+    <span>Design exclusivo</span><span class="dot">·</span>
+    <span>Feito para quem chegou lá</span><span class="dot">·</span>
+    <span>Porto Alegre &amp; Serra Gaúcha</span><span class="dot">·</span>
+    <span>Conforto inteligente</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section-intro" id="conceito">
+  <div class="fade-in">
+    <div class="section-label">O posicionamento</div>
+    <h2 class="intro-title">Menos produto.<br><strong>Mais identidade.</strong></h2>
+    <p class="intro-text">A Arallu não vende sofás. A Arallu vende o ambiente que você merece — aquele que reflete exatamente quem você se tornou depois de tanto trabalho, foco e conquista.<br><br>Para médicos, empresários e casais estruturados que entendem que cada escolha dentro de casa é uma declaração silenciosa de quem são.</p>
+  </div>
+  <div class="intro-right fade-in">
+    <div class="stat-card">
+      <div class="stat-num">01<span>.</span></div>
+      <div class="stat-label">A casa certa aumenta sua qualidade de vida — e sua produtividade.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">02<span>.</span></div>
+      <div class="stat-label">Ambientes bagunçados geram ansiedade que você nem percebe.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">03<span>.</span></div>
+      <div class="stat-label">O que você escolhe para sua casa diz muito sobre onde você chegou.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <p class="quote-text fade-in">"Tem coisas que não são sobre preço. São sobre como você vive — e sobre o que você quer sentir toda vez que chega em casa."</p>
+  <span class="quote-autor fade-in">Arallu — Experiência antes da compra</span>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section class="antes-depois" id="transformacao">
+  <div class="ad-header fade-in">
+    <div class="section-label">A transformação</div>
+    <h2>Uma escolha muda<br><strong>completamente o ambiente.</strong></h2>
+  </div>
+  <div class="ad-grid fade-in">
+    <div class="ad-col antes">
+      <div class="ad-title">Antes da Arallu</div>
+      <div class="ad-item">Sala que não reflete quem você é hoje</div>
+      <div class="ad-item">Sofá comprado por impulso, sem critério</div>
+      <div class="ad-item">Desconforto que você aprendeu a ignorar</div>
+      <div class="ad-item">Ambiente que não te convida a descansar</div>
+      <div class="ad-item">Tecnologia zero — nada integrado</div>
+      <div class="ad-item">Convidados que não comentam nada</div>
+    </div>
+    <div class="ad-arrow">→</div>
+    <div class="ad-col depois">
+      <div class="ad-title">Com a Arallu</div>
+      <div class="ad-item">Ambiente que declara quem você se tornou</div>
+      <div class="ad-item">Escolha inteligente, com propósito e estética</div>
+      <div class="ad-item">Massagem integrada quando você precisar</div>
+      <div class="ad-item">Sala que te abraça no final do dia</div>
+      <div class="ad-item">Automação, porta controle, conectividade real</div>
+      <div class="ad-item">A casa que as pessoas lembram depois</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGIA -->
+<section class="tech" id="tecnologia">
+  <div class="tech-inner">
+    <div class="fade-in">
+      <div class="section-label">A tecnologia</div>
+      <h2 class="tech-title">Inteligência que você <em style="font-style:italic; color:var(--dourado-escuro)">sente</em> — não só vê.</h2>
+      <p class="tech-sub">Os sofás Arallu combinam design de alto padrão com tecnologia pensada para o seu dia a dia. Porque quem chegou lá merece mais do que estética.</p>
+      <div class="tech-list">
+        <div class="tech-item">
+          <div class="tech-icon">⟳</div>
+          <div class="tech-info">
+            <h4>Sistema de massagem integrado</h4>
+            <p>Múltiplos programas de massagem embutidos no encosto e assento. Recuperação real depois de um dia intenso.</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">◻</div>
+          <div class="tech-info">
+            <h4>Porta controle e carregamento</h4>
+            <p>Compartimento discreto com carregamento wireless. Tudo no lugar, sem cabos à vista, sem bagunça.</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">⌘</div>
+          <div class="tech-info">
+            <h4>Automação residencial</h4>
+            <p>Integração com sistemas de casa inteligente. Posições motorizadas, iluminação, som — tudo pelo aplicativo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tech-visual fade-in">
+      <div class="tech-visual-content">
+        <p>"Você precisa sentir isso pessoalmente para entender."</p>
+        <a href="#contato" class="tech-badge" style="text-decoration:none; cursor:pointer;">Agendar experiência →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="pilares" id="estrategia">
+  <div class="pilares-header fade-in">
+    <div class="section-label" style="color:var(--dourado); justify-content:center;">A estratégia de conteúdo</div>
+    <h2>A linha que separa quem <em>chegou lá</em><br>de quem ainda está tentando.</h2>
+    <p>Conteúdo que não vende — mas faz o cliente pensar: "eu quero viver assim."</p>
+  </div>
+  <div class="pilares-grid">
+    <div class="pilar fade-in">
+      <div class="pilar-icon">🏠</div>
+      <div class="pilar-num">01</div>
+      <h3>Identidade antes de produto</h3>
+      <p>A casa revela quem você se tornou. Cada conteúdo parte desse princípio — status psicológico, não financeiro. O sofá é consequência, não o ponto.</p>
+    </div>
+    <div class="pilar fade-in">
+      <div class="pilar-icon">👁</div>
+      <div class="pilar-num">02</div>
+      <h3>Inveja silenciosa</h3>
+      <p>Sala minimalista, vinho, luz baixa. Casal em silêncio, sofá impecável. Sem CTA explícita — só a sensação de "eu quero isso". Branding de verdade.</p>
+    </div>
+    <div class="pilar fade-in">
+      <div class="pilar-icon">🧠</div>
+      <div class="pilar-num">03</div>
+      <h3>Conteúdo psicológico</h3>
+      <p>Ninguém no nicho faz isso. Comportamento + ambiente. Por que conforto muda seu humor? Como a casa certa aumenta sua produtividade?</p>
+    </div>
+    <div class="pilar fade-in">
+      <div class="pilar-icon">⚡</div>
+      <div class="pilar-num">04</div>
+      <h3>"Não compre antes de ver isso"</h3>
+      <p>Série educativa agressiva: erros ao comprar sofá, o que o vendedor não fala, barato vs inteligente. Gera autoridade e quebra objeção antes do contato.</p>
+    </div>
+    <div class="pilar fade-in">
+      <div class="pilar-icon">✦</div>
+      <div class="pilar-num">05</div>
+      <h3>Experiência digital → física</h3>
+      <p>Todo conteúdo leva a uma visita. Vídeos em textura, luz, silêncio. O call to action não é "compre agora" — é "venha sentir pessoalmente".</p>
+    </div>
+    <div class="pilar fade-in">
+      <div class="pilar-icon">◈</div>
+      <div class="pilar-num">06</div>
+      <h3>Personalidade em sofá</h3>
+      <p>Qual sofá combina com você? Executivo, Família, Minimalista, Sofisticado. Conteúdo que engaja, educa e posiciona — potencial viral real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATÉGIA DE CONTEÚDO -->
+<section class="content-strategy">
+  <div class="cs-header fade-in">
+    <div class="section-label" style="justify-content:center;">Linha de conteúdo</div>
+    <h2>"A casa revela quem<br><em>você se tornou."</em></h2>
+    <p>Conteúdos que puxam o público A+ pela identidade — não pela necessidade. Menos venda, mais desejo.</p>
+  </div>
+  <div class="cs-grid">
+    <div class="cs-card fade-in">
+      <div class="cs-card-tag">Lifestyle aspiracional</div>
+      <h3>Criativos que funcionam</h3>
+      <p>Casal relaxando, close na textura, luz natural, silêncio. Vídeos que criam desejo sem falar em produto.</p>
+      <div class="cs-examples">
+        <div class="cs-ex">"Tem coisas que não são sobre preço... são sobre como você vive."</div>
+        <div class="cs-ex">"Algumas casas não fazem barulho. Mas dizem tudo."</div>
+      </div>
+    </div>
+    <div class="cs-card fade-in">
+      <div class="cs-card-tag">Status psicológico</div>
+      <h3>Identidade, não produto</h3>
+      <p>O sofá que você escolhe diz muito sobre você. Falar do que o ambiente diz sobre a pessoa — não sobre o móvel.</p>
+      <div class="cs-examples">
+        <div class="cs-ex">"Casa de quem chegou lá vs casa de quem ainda está tentando."</div>
+        <div class="cs-ex">"Ambientes que transmitem poder sem falar nada."</div>
+      </div>
+    </div>
+    <div class="cs-card fade-in">
+      <div class="cs-card-tag">Educação + autoridade</div>
+      <h3>Série "Antes de comprar"</h3>
+      <p>Erros comuns, verdades que o vendedor não conta, diferença entre barato e inteligente. Leads mais qualificados.</p>
+      <div class="cs-examples">
+        <div class="cs-ex">"Não compre um sofá antes de ver isso."</div>
+        <div class="cs-ex">"5 coisas que ninguém te conta sobre sofá com tecnologia."</div>
+      </div>
+    </div>
+    <div class="cs-card fade-in">
+      <div class="cs-card-tag">Conteúdo psicológico</div>
+      <h3>Qualidade de vida, não móveis</h3>
+      <p>Mistura comportamento com ambiente. Tira a marca de "loja de sofá" e coloca em qualidade de vida.</p>
+      <div class="cs-examples">
+        <div class="cs-ex">"Ambientes bagunçados geram ansiedade que você nem percebe."</div>
+        <div class="cs-ex">"Por que conforto muda seu humor (e sua produtividade)."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFIS -->
+<section class="perfis">
+  <div class="perfis-inner">
+    <div class="perfis-header fade-in">
+      <h2>Qual sofá combina com<br><em>a sua personalidade?</em></h2>
+      <p>Todo ambiente conta uma história. Qual a sua?</p>
+    </div>
+    <div class="perfis-grid">
+      <div class="perfil-card fade-in">
+        <span class="perfil-emoji">💼</span>
+        <h3>O Executivo</h3>
+        <p>Linhas limpas, materiais nobres, automação total. Cada detalhe no lugar. Sem excessos — só excelência.</p>
+        <span class="perfil-tag">Minimalismo de poder</span>
+      </div>
+      <div class="perfil-card fade-in">
+        <span class="perfil-emoji">🏡</span>
+        <h3>A Família</h3>
+        <p>Espaço que acolhe, conforto que dura. Tecnologia que toda a família vai amar — sem abrir mão da estética.</p>
+        <span class="perfil-tag">Conforto estruturado</span>
+      </div>
+      <div class="perfil-card fade-in">
+        <span class="perfil-emoji">◼</span>
+        <h3>O Minimalista</h3>
+        <p>Menos é mais. Só o que é essencial, com a máxima qualidade. Um ambiente que respira e faz você respirar.</p>
+        <span class="perfil-tag">Essência refinada</span>
+      </div>
+      <div class="perfil-card fade-in">
+        <span class="perfil-emoji">✦</span>
+        <h3>O Sofisticado</h3>
+        <p>Referência europeia, materiais exclusivos, presença imediata. A sala que as pessoas lembram anos depois.</p>
+        <span class="perfil-tag">Distinção silenciosa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contato">
+  <div class="cta-inner">
+    <div class="section-label fade-in" style="justify-content:center;">Você precisa sentir pessoalmente</div>
+    <h2 class="fade-in">A sala que você merece<br>está esperando por <em>você.</em></h2>
+    <p class="fade-in">Agende sua visita. Sem compromisso, sem pressão. Venha sentir a textura, o conforto e a tecnologia — e entender por que algumas escolhas mudam tudo.</p>
+    <div class="cta-btns fade-in">
+      <a href="https://wa.me/555499999999" class="btn-gold">Agendar visita no showroom</a>
+      <a href="tel:+555499999999" class="btn-outline-dark">Ligar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Aral<span>lu</span></div>
+    <div class="footer-tagline">A casa revela quem você se tornou.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#conceito">Conceito</a>
+    <a href="#tecnologia">Tecnologia</a>
+    <a href="#estrategia">Estratégia</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <div class="footer-copy">© 2025 Arallu. Todos os direitos reservados.</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
